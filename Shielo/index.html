@@ -1,0 +1,520 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <meta charset="UTF-8" /> 
+    <meta name="viewport" content="width=device-width, initial-scale=1" /> 
+    <title>CS@PRMSU - Mag-CS Ka Na!</title> 
+    <script src="https://cdn.tailwindcss.com"></script> 
+    <link 
+      
+href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&dis
+ play=swap" 
+      rel="stylesheet" 
+    /> 
+    <style> 
+      * { 
+        margin: 0; 
+        padding: 0; 
+        box-sizing: border-box; 
+      } 
+ 
+      body { 
+        font-family: "Poppins", sans-serif; 
+        background: url(background.jpg); 
+        color: #ffffff; 
+        line-height: 1.6; 
+       
+      } 
+ 
+      .hero { 
+        background: linear-gradient( 
+            rgba(18, 18, 18, 0.85), 
+            rgba(18, 18, 18, 0.85) 
+          ), 
+          url("https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f12a93ccde5887/image/a8c72f43-bd70-4477-a955-9a32a5bd2b6e.png"); 
+        background-size: cover; 
+        background-position: center; 
+        min-height: 100vh; 
+        display: flex; 
+        align-items: center; 
+        justify-content: center; 
+        text-align: center; 
+        color: #ffffff; 
+        position: relative; 
+      } 
+ 
+      .floating { 
+        animation: float 3s ease-in-out infinite; 
+      } 
+ 
+      @keyframes float { 
+        0%, 
+        100% { 
+          transform: translateY(0px); 
+        } 
+        50% { 
+          transform: translateY(-20px); 
+        } 
+      } 
+ 
+      .tech-card { 
+        transition: transform 0.3s ease, box-shadow 0.3s ease; 
+        border: none; 
+        border-radius: 15px; 
+        overflow: hidden; 
+        background-color: #1e1e1e; 
+        color: #ddd; 
+      } 
+ 
+      .tech-card:hover { 
+        transform: translateY(-10px); 
+        box-shadow: 0 20px 40px rgba(255 255 255 / 0.15); 
+      } 
+ 
+      .gradient-text { 
+        background: linear-gradient( 
+          45deg, 
+          #ffffff, 
+          #bbbbbb, 
+          #dddddd 
+        ); 
+        -webkit-background-clip: text; 
+        -webkit-text-fill-color: transparent; 
+        background-size: 300% 300%; 
+        animation: gradient 3s ease infinite; 
+      } 
+ 
+      @keyframes gradient { 
+        0% { 
+          background-position: 0% 50%; 
+        } 
+        50% { 
+          background-position: 100% 50%; 
+        } 
+        100% { 
+          background-position: 0% 50%; 
+        } 
+      } 
+ 
+      .enroll-btn { 
+        background: linear-gradient(45deg, #ffffff, #bbbbbb); 
+        border: none; 
+        padding: 15px 30px; 
+        border-radius: 50px; 
+        color: #121212; 
+        font-weight: bold; 
+        cursor: pointer; 
+        transition: transform 0.3s ease, box-shadow 0.3s ease; 
+        text-transform: uppercase; 
+        letter-spacing: 1px; 
+      } 
+ 
+      .enroll-btn:hover { 
+        transform: scale(1.05); 
+        box-shadow: 0 10px 25px rgba(255 255 255 / 0.4); 
+      } 
+ 
+      .counter { 
+        font-size: 3rem; 
+        font-weight: bold; 
+        color: #bbbbbb; 
+      } 
+ 
+      .typewriter { 
+        overflow: hidden; 
+        border-right: 0.15em solid #bbbbbb; 
+        white-space: nowrap; 
+        margin: 0 auto; 
+        letter-spacing: 0.15em; 
+        animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite; 
+      } 
+ 
+      @keyframes typing { 
+        from { 
+          width: 0; 
+        } 
+        to { 
+          width: 100%; 
+        } 
+      } 
+ 
+      @keyframes blink-caret { 
+        from, 
+        to { 
+          border-color: transparent; 
+        } 
+        50% { 
+          border-color: #bbbbbb; 
+        } 
+      } 
+ 
+      .program-highlight { 
+        background: rgba(255 255 255 / 0.05); 
+        backdrop-filter: blur(10px); 
+        border-radius: 15px; 
+        padding: 20px; 
+        margin: 20px 0; 
+        border: 1px solid rgba(255 255 255 / 0.1); 
+        color: #ddd; 
+      } 
+ 
+      section.bg-white { 
+        background-color: #1e1e1e !important; 
+        color: #ddd !important; 
+      } 
+ 
+      section.bg-gray-100 { 
+        background-color: #2a2a2a !important; 
+        color: #ddd !important; 
+      } 
+ 
+      section.bg-gray-900 { 
+        background-color: #121212 !important; 
+        color: #fff !important; 
+      } 
+ 
+      footer { 
+        background-color: #1a1a1a; 
+        color: #bbb; 
+      } 
+ 
+      footer a { 
+        color: #bbb; 
+        transition: color 0.3s ease; 
+      } 
+ 
+      footer a:hover { 
+        color: #fff; 
+      } 
+ 
+      .stat-number { 
+        font-weight: 700; 
+        margin-right: 6px; 
+        color: #ddd; 
+        font-size: 1.1rem; 
+      } 
+    </style> 
+</head> 
+<body> 
+  <!-- Hero Section --> 
+  <section class="hero"> 
+    <div class="container mx-auto px-6 py-20"> 
+      <div class="floating"> 
+        <h1 class="text-5xl md:text-7xl font-bold mb-6 gradient-text"> 
+          Mag-CS Ka Na! 
+        </h1> 
+        <p class="text-xl md:text-2xl mb-8 typewriter"> 
+          Your Future in Tech Starts Here at PRMSU! 
+        </p> 
+        <p class="text-lg mb-8"> 
+          Ready ka na ba maging next tech superstar?<br /> 
+          Join the Computer Science program at President Ramon Magsaysay State 
+          University! 
+        </p> 
+        <button class="enroll-btn text-lg" onclick="scrollToEnroll()"> 
+          Enroll Now - It's Super Fun! 
+        </button> 
+      </div> 
+    </div> 
+  </section> 
+ 
+  <!-- Why Choose CS Section --> 
+  <section class="py-20 bg-white"> 
+    <div class="container mx-auto px-6"> 
+      <h2 class="text-4xl font-bold text-center mb-16 gradient-text"> 
+        Bakit CS ang Perfect Choice Para Sayo? 
+      </h2> 
+ 
+      <div class="grid md:grid-cols-3 gap-8"> 
+        <div class="tech-card p-8 rounded-lg text-center"> 
+          <div 
+            class="w-20 h-20 mx-auto mb-6 bg-blue-900 rounded-full flex items-center justify
+center" 
+          > 
+            <span class="text-3xl">      </span> 
+          </div> 
+          <h3 class="text-2xl font-bold mb-4">High Demand Jobs</h3> 
+          <p> 
+            Maraming opportunities! Tech companies are hiring fresh grads with 
+            competitive salaries. Sayang ang chance! 
+          </p> 
+        </div> 
+ 
+        <div class="tech-card p-8 rounded-lg text-center"> 
+          <div 
+            class="w-20 h-20 mx-auto mb-6 bg-green-900 rounded-full flex items-center justify
+center" 
+          > 
+            <span class="text-3xl">       </span> 
+          </div> 
+          <h3 class="text-2xl font-bold mb-4">Future-Proof Career</h3> 
+          <p> 
+            AI, Web Development, Mobile Apps, and lahat ng trending tech, 
+            matututunan mo dito! 
+          </p> 
+        </div> 
+ 
+        <div class="tech-card p-8 rounded-lg text-center"> 
+          <div 
+            class="w-20 h-20 mx-auto mb-6 bg-purple-900 rounded-full flex items-center justify
+center" 
+          > 
+            <span class="text-3xl">  </span> 
+          </div> 
+          <h3 class="text-2xl font-bold mb-4">Global Opportunities</h3> 
+          <p> 
+            Work from anywhere in the world! Remote work, freelancing, or abroad 
+            - your choice! 
+          </p> 
+        </div> 
+      </div> 
+    </div> 
+  </section> 
+ 
+  <!-- Program Highlights --> 
+  <section class="py-20 bg-gray-100"> 
+    <div class="container mx-auto px-6"> 
+      <h2 class="text-4xl font-bold text-center mb-16 gradient-text"> 
+        Maganda ang CS Program namin! 
+      </h2> 
+ 
+      <div class="grid md:grid-cols-2 gap-8"> 
+        <div class="program-highlight"> 
+          <h3 class="text-2xl font-bold mb-4 text-blue-400">Modern Curriculum</h3> 
+          <p> 
+            Updated na updated! Python, JavaScript, AI, Machine Learning - lahat 
+            meron! 
+          </p> 
+        </div> 
+ 
+        <div class="program-highlight"> 
+          <h3 class="text-2xl font-bold mb-4 text-green-400">Hands-on Learning</h3> 
+          <p>Hindi puro theory! Maraming coding exercises, projects, and hackathons!</p> 
+        </div> 
+ 
+        <div class="program-highlight"> 
+          <h3 class="text-2xl font-bold mb-4 text-purple-400">Expert Faculty</h3> 
+          <p> 
+            Magagaling professors and may industry experience! They'll guide you all 
+            the way! 
+          </p> 
+        </div> 
+ 
+        <div class="program-highlight"> 
+          <h3 class="text-2xl font-bold mb-4 text-orange-400">Tech Facilities</h3> 
+          <p>Air-conditioned computer labs with latest equipment! Sulit ang tuition!</p> 
+        </div> 
+      </div> 
+    </div> 
+  </section> 
+ 
+  <!-- Student Projects Showcase --> 
+  <section class="py-20 bg-white"> 
+    <div class="container mx-auto px-6"> 
+      <h2 class="text-4xl font-bold text-center mb-16 gradient-text"> 
+        Magagaling mga Students ng CS! 
+      </h2> 
+ 
+      <div class="grid md:grid-cols-3 gap-8"> 
+        <div class="tech-card group"> 
+          <img 
+            src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1
+2a93ccde5887/image/7fd83ec6-d528-4f50-9abd-a72c44e1c78e.png" 
+            alt="Student mobile app project showing a food delivery interface with modern 
+design and vibrant colors" 
+            class="w-full h-48 object-cover rounded-t-lg" 
+          /> 
+          <div class="p-6"> 
+            <h3 class="text-xl font-bold mb-2">Mobile App Development</h3> 
+            <p>Gumawa ng sariling mobile app ang students!</p> 
+          </div> 
+        </div> 
+ 
+        <div class="tech-card group"> 
+          <img 
+            src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1
+2a93ccde5887/image/3a85375e-26fa-4273-9354-f41b3fac4937.png" 
+            alt="Web application dashboard with analytics charts and user interface elements" 
+            class="w-full h-48 object-cover rounded-t-lg" 
+          /> 
+          <div class="p-6"> 
+            <h3 class="text-xl font-bold mb-2">Web Applications</h3> 
+            <p>Modern websites with cool features!</p> 
+          </div> 
+        </div> 
+ 
+        <div class="tech-card group"> 
+          <img 
+            src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1
+2a93ccde5887/image/8c756b7b-2c3c-42d5-8026-e9c2b11f3f8b.png" 
+            alt="AI project visualization showing neural network architecture and data 
+processing" 
+            class="w-full h-48 object-cover rounded-t-lg" 
+          /> 
+          <div class="p-6"> 
+            <h3 class="text-xl font-bold mb-2">AI Projects</h3> 
+            <p>Machine learning and artificial intelligence experiments!</p> 
+          </div> 
+        </div> 
+      </div> 
+    </div> 
+  </section> 
+ 
+  <!-- Stats Section --> 
+  <section 
+    class="py-20 bg-gradient-to-r from-gray-800 to-gray-900 text-white" 
+    style="color: #bbb" 
+  > 
+    <div class="container mx-auto px-6 text-center"> 
+      <h2 class="text-4xl font-bold mb-16" style="color: #eee">By the Numbers</h2> 
+ 
+      <div class="grid md:grid-cols-4 gap-8"> 
+        <div> 
+          <div class="counter" id="studentsCounter">0</div> 
+          <p><span class="stat-number">1.</span> Happy Students</p> 
+        </div> 
+        <div> 
+          <div class="counter" id="projectsCounter">0</div> 
+          <p><span class="stat-number">2.</span> Awesome Projects</p> 
+        </div> 
+        <div> 
+          <div class="counter" id="jobsCounter">0</div> 
+          <p><span class="stat-number">3.</span> Graduates Hired</p> 
+        </div> 
+        <div> 
+          <div class="counter" id="companiesCounter">0</div> 
+          <p><span class="stat-number">4.</span> Partner Companies</p> 
+        </div> 
+      </div> 
+    </div> 
+  </section> 
+ 
+  <!-- Enrollment CTA --> 
+  <section id="enroll" class="py-20 bg-gray-900 text-white"> 
+    <div class="container mx-auto px-6 text-center"> 
+      <h2 class="text-4xl font-bold mb-8 gradient-text"> 
+        Ready to Join the Tech Revolution? 
+      </h2> 
+ 
+      <p class="text-xl mb-8"> 
+        Limited slots available! Don't miss your chance to become a coding expert! 
+      </p> 
+ 
+      <div class="max-w-2xl mx-auto bg-gray-800 text-gray-200 p-8 rounded-lg"> 
+        <h3 class="text-2xl font-bold mb-6">Enrollment Details</h3> 
+ 
+        <div class="text-left space-y-4 mb-6"> 
+          <p><strong>             When:</strong> Ongoing enrollment for next semester</p> 
+          <p><strong>    Where:</strong> PRMSU Main Campus</p> 
+          <p><strong>   Contact:</strong> (045) 123-4567</p> 
+          <p><strong>        Email:</strong> cs@prmsu.edu.ph</p> 
+        </div> 
+ 
+        <button class="enroll-btn w-full" onclick="showEnrollmentForm()"> 
+          Mag-enroll Na! Click Here! 
+        </button> 
+      </div> 
+    </div> 
+  </section> 
+ 
+  <!-- Footer --> 
+  <footer class="bg-gray-800 text-white py-12"> 
+    <div class="container mx-auto px-6 text-center"> 
+      <img 
+        src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1
+2a93ccde5887/image/79ed9069-8fe9-4dbb-9305-64c25a27d54c.png" 
+        alt="President Ramon Magsaysay State University official logo with university name and 
+seal" 
+        class="mx-auto mb-6" 
+      /> 
+ 
+      <p class="text-lg mb-4">President Ramon Magsaysay State University</p> 
+      <p class="text-gray-400 mb-6"> 
+        Shaping the next generation of tech leaders since 1957 
+      </p> 
+ 
+      <div class="flex justify-center space-x-6 mb-6"> 
+        <a href="#" class="text-gray-400 hover:text-white transition">Facebook</a> 
+        <a href="#" class="text-gray-400 hover:text-white transition">Twitter</a> 
+        <a href="#" class="text-gray-400 hover:text-white transition">Instagram</a> 
+        <a href="#" class="text-gray-400 hover:text-white transition">YouTube</a> 
+      </div> 
+ 
+      <p class="text-gray-400 text-sm"> 
+        © 2024 PRMSU Computer Science Department. All rights reserved. 
+      </p> 
+    </div> 
+  </footer> 
+ 
+  <script> 
+    // Animated counters 
+    function animateCounter(elementId, finalValue, duration) { 
+      let start = 0; 
+      const element = document.getElementById(elementId); 
+      const increment = finalValue / (duration / 16); 
+ 
+      const updateCounter = () => { 
+        start += increment; 
+        if (start < finalValue) { 
+          element.textContent = Math.floor(start); 
+          requestAnimationFrame(updateCounter); 
+        } else { 
+          element.textContent = finalValue; 
+        } 
+      }; 
+ 
+      updateCounter(); 
+    } 
+ 
+    // Scroll to enrollment section 
+    function scrollToEnroll() { 
+      document.getElementById("enroll").scrollIntoView({ 
+        behavior: "smooth", 
+      }); 
+    } 
+ 
+    // Show enrollment form (simplified) 
+    function showEnrollmentForm() { 
+      alert( 
+        "Wow! Excited ka mag-enroll!       \n\nPlease visit our campus or call (045) 123-4567 for enrollment details.\n\nSee you soon, future tech superstar!" 
+      ); 
+    } 
+ 
+    // Initialize animations when page loads 
+    document.addEventListener("DOMContentLoaded", function () { 
+      // Animate counters 
+      setTimeout(() => { 
+        animateCounter("studentsCounter", 1500, 2000); 
+        animateCounter("projectsCounter", 500, 2000); 
+        animateCounter("jobsCounter", 300, 2000); 
+        animateCounter("companiesCounter", 50, 2000); 
+      }, 500); 
+ 
+      // Add hover effects to tech cards 
+      const cards = document.querySelectorAll(".tech-card"); 
+      cards.forEach((card) => { 
+        card.addEventListener("mouseenter", () => { 
+          card.style.transform = "translateY(-10px)"; 
+          card.style.boxShadow = "0 20px 40px rgba(255 255 255 / 0.15)"; 
+        }); 
+ 
+        card.addEventListener("mouseleave", () => { 
+          card.style.transform = "translateY(0)"; 
+          card.style.boxShadow = "none"; 
+        }); 
+      }); 
+    }); 
+ 
+    // Simple typewriter effect 
+    const typewriter = document.querySelector(".typewriter"); 
+    if (typewriter) { 
+      setTimeout(() => { 
+        typewriter.style.animation = "none"; 
+        setTimeout(() => { 
+          typewriter.style.animation = "typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite"; 
+        }, 50); 
+      }, 3500); 
+    } 
+  </script> 
+</body> 
+</html> 
